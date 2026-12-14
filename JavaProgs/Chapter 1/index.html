@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Java How to Program (11th Ed.) — Chapter 1 Quiz</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #263349;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --correct-bg: rgba(34, 197, 94, 0.15);
+      --correct-border: #22c55e;
+      --wrong-bg: rgba(239, 68, 68, 0.15);
+      --wrong-border: #ef4444;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .progress-wrapper {
+      margin-bottom: 24px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .topic-tag {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .question-text {
+      font-size: 1.18rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--card-hover);
+      border-color: var(--accent);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 24px;
+    }
+
+    .option-btn.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .option-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .feedback-box {
+      display: none;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.correct {
+      background: var(--correct-bg);
+      border: 1px solid var(--correct-border);
+    }
+
+    .feedback-box.wrong {
+      background: var(--wrong-bg);
+      border: 1px solid var(--wrong-border);
+    }
+
+    .hint-box {
+      display: none;
+      background: rgba(148, 163, 184, 0.1);
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .hint-box.show {
+      display: block;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s ease;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      margin-left: auto;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .results-screen {
+      display: none;
+      text-align: center;
+    }
+
+    .results-screen.show {
+      display: block;
+    }
+
+    .score-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 6px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin: 20px auto;
+    }
+
+    .score-number {
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .score-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .review-list {
+      text-align: left;
+      margin-top: 28px;
+      max-height: 360px;
+      overflow-y: auto;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .review-item {
+      padding: 12px;
+      border-radius: 10px;
+      background: #0f172a;
+      margin-bottom: 10px;
+      border-left: 4px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .review-item.pass {
+      border-left-color: var(--correct-border);
+    }
+
+    .review-item.fail {
+      border-left-color: var(--wrong-border);
+    }
+
+    .option-btn:focus-visible,
+    .btn:focus-visible {
+      outline: 3px solid rgba(125, 211, 252, 0.65);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        align-items: flex-start;
+        padding: 10px;
+      }
+
+      .container {
+        padding: 20px 16px;
+        border-radius: 12px;
+      }
+
+      h1 {
+        font-size: 1.25rem;
+      }
+
+      .controls {
+        align-items: stretch;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Deitel &amp; Deitel • 11th Edition</span>
+      <h1>Chapter 1 Mastery Quiz</h1>
+      <p class="subtitle">Introduction to Computers, the Internet and Java (20 Progressive Questions)</p>
+    </header>
+
+    <div id="quiz-view">
+      <div class="progress-wrapper">
+        <div class="progress-meta">
+          <span id="question-counter">Question 1 of 20</span>
+          <span id="score-tracker">Score: 0</span>
+        </div>
+        <div class="progress-bar" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="topic-tag" id="topic-tag">Topic</div>
+      <div class="question-text" id="question-text">Loading question...</div>
+
+      <div class="options-list" id="options-list"></div>
+
+      <div class="hint-box" id="hint-box" aria-live="polite"></div>
+      <div class="feedback-box" id="feedback-box" role="status" aria-live="polite"></div>
+
+      <div class="controls">
+        <button class="btn btn-secondary" id="hint-btn" onclick="toggleHint()">Show Hint</button>
+        <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()" disabled>Next Question &rarr;</button>
+      </div>
+    </div>
+
+    <div class="results-screen" id="results-view">
+      <h2>Quiz Complete!</h2>
+      <p class="subtitle" id="result-summary-text">Here is how you performed on Chapter 1.</p>
+
+      <div class="score-circle">
+        <span class="score-number" id="final-score">0/20</span>
+        <span class="score-label" id="final-percent">0%</span>
+      </div>
+
+      <button class="btn btn-primary" style="margin: 0 auto;" onclick="restartQuiz()">Retake Quiz</button>
+
+      <div class="review-list" id="review-list"></div>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    const quizData = [
+      {
+        topic: "Computer Organization",
+        question: "Which six logical units form a computer's basic organization?",
+        options: [
+          "Input, output, memory, operating system, CPU, and network adapter",
+          "Input, output, memory, ALU, CPU, and secondary storage",
+          "Compiler, interpreter, RAM, hard drive, monitor, and keyboard",
+          "Bits, characters, fields, records, files, and databases"
+        ],
+        correct: 1,
+        explanation: "The six logical units are input, output, memory, arithmetic and logic, central processing, and secondary storage.",
+        hint: "Separate temporary/permanent storage and processing hardware from software."
+      },
+      {
+        topic: "Data Hierarchy",
+        question: "What is the smallest data item in a computer?",
+        options: ["Bit", "Byte", "Field", "Record"],
+        correct: 0,
+        explanation: "A bit, short for binary digit, can hold 0 or 1.",
+        hint: "It is the unit from which the term 'binary digit' is abbreviated."
+      },
+      {
+        topic: "Programming Languages",
+        question: "Which language is the only language a computer understands directly?",
+        options: ["Assembly language", "Machine language", "High-level language", "Bytecode language"],
+        correct: 1,
+        explanation: "Machine language consists of the native numeric instructions executed directly by a computer.",
+        hint: "It is the lowest-level programming language."
+      },
+      {
+        topic: "Object Technology",
+        question: "What is encapsulation?",
+        options: [
+          "Linking source files in a compiler",
+          "Combining data and operations into objects while hiding implementation details",
+          "Running bytecodes with an interpreter",
+          "Creating a copy of every object"
+        ],
+        correct: 1,
+        explanation: "Encapsulation packages attributes and behaviors together and provides controlled access through an interface.",
+        hint: "Think of an object exposing services while keeping internal details hidden."
+      },
+      {
+        topic: "Object Technology",
+        question: "What does inheritance allow a new class to do?",
+        options: [
+          "Start with characteristics of an existing class",
+          "Replace all methods in the superclass",
+          "Avoid defining attributes",
+          "Convert bytecodes to machine language"
+        ],
+        correct: 0,
+        explanation: "Inheritance creates a subclass that starts with the attributes and behaviors of an existing superclass.",
+        hint: "The new class is a specialized version of an existing class."
+      },
+      {
+        topic: "Java Environment",
+        question: "Which command from the JDK executes a Java application?",
+        options: ["javac", "java", "jar", "javadoc"],
+        correct: 1,
+        explanation: "The java command invokes the Java application launcher.",
+        hint: "It is the command used to run the compiled application."
+      },
+      {
+        topic: "Java Environment",
+        question: "Which command compiles Java source code?",
+        options: ["javac", "java", "jvm", "jre"],
+        correct: 0,
+        explanation: "javac is the Java compiler, and it produces a .class file for Java source code.",
+        hint: "The command name combines Java and compiler."
+      },
+      {
+        topic: "Java Environment",
+        question: "What file extension is required for a Java source code file?",
+        options: [".class", ".java", ".jar", ".jvm"],
+        correct: 1,
+        explanation: "Java source code is stored in files whose names end in .java.",
+        hint: "It is the human-readable source format."
+      },
+      {
+        topic: "Java Environment",
+        question: "What does a Java compiler produce?",
+        options: ["Native executable files only", "Bytecodes in .class files", "Assembly source files", "Java source files"],
+        correct: 1,
+        explanation: "The compiler translates Java source code into platform-neutral bytecodes in .class files.",
+        hint: "The output is designed for the Java Virtual Machine."
+      },
+      {
+        topic: "Java Execution",
+        question: "Which component executes Java bytecodes?",
+        options: ["Assembler", "Java Virtual Machine", "Operating system kernel", "Database engine"],
+        correct: 1,
+        explanation: "The Java Virtual Machine loads and executes Java bytecodes.",
+        hint: "It is the virtual computer for Java programs."
+      },
+      {
+        topic: "Java Execution",
+        question: "What are the five phases normally followed by Java programs?",
+        options: [
+          "Edit, compile, load, verify, execute",
+          "Write, assemble, link, run, stop",
+          "Input, process, output, save, close",
+          "Analyze, design, test, deploy, recycle"
+        ],
+        correct: 0,
+        explanation: "Java programs are edited, compiled, loaded, verified, and executed.",
+        hint: "The names begin with E, C, L, V, and E."
+      },
+      {
+        topic: "Java Execution",
+        question: "What does a Java class loader do?",
+        options: [
+          "Writes source code",
+          "Transfers .class files into memory",
+          "Displays program output",
+          "Designates a Java interface"
+        ],
+        correct: 1,
+        explanation: "The class loader loads .class files containing bytecodes into primary memory.",
+        hint: "Loading happens before verification and execution."
+      },
+      {
+        topic: "Java Execution",
+        question: "What is the purpose of the bytecode verifier?",
+        options: [
+          "To ensure bytecodes are valid and do not violate Java runtime restrictions",
+          "To format source code",
+          "To translate comments",
+          "To create new source files"
+        ],
+        correct: 0,
+        explanation: "The bytecode verifier checks that loaded bytecodes are valid and safe to execute.",
+        hint: "Verification occurs before execution."
+      },
+      {
+        topic: "Java Execution",
+        question: "What does a just-in-time (JIT) compiler do?",
+        options: [
+          "Translates bytecodes into native machine language while the program runs",
+          "Writes Java source code",
+          "Deletes unused classes",
+          "Converts comments into instructions"
+        ],
+        correct: 0,
+        explanation: "A JIT compiler translates frequently executed bytecodes into native machine language to improve performance.",
+        hint: "It performs translation at runtime."
+      },
+      {
+        topic: "Java Platforms",
+        question: "Which Java edition is designed for developing enterprise applications?",
+        options: ["Java SE", "Java EE", "Java ME", "JavaFX"],
+        correct: 1,
+        explanation: "Java Enterprise Edition (Java EE) supports large-scale enterprise applications.",
+        hint: "Enterprise is the E in Java EE."
+      },
+      {
+        topic: "Computer Organization",
+        question: "Which unit receives information from outside the computer?",
+        options: ["Input unit", "Output unit", "Arithmetic and logic unit", "Secondary storage unit"],
+        correct: 0,
+        explanation: "The input unit receives data and instructions from outside the computer.",
+        hint: "It brings information into the system."
+      },
+      {
+        topic: "Computer Organization",
+        question: "Which logical unit performs calculations?",
+        options: ["Memory unit", "Arithmetic and logic unit", "Input unit", "Secondary storage unit"],
+        correct: 1,
+        explanation: "The arithmetic and logic unit performs arithmetic and logical operations.",
+        hint: "This unit is commonly abbreviated ALU."
+      },
+      {
+        topic: "Computer Organization",
+        question: "Which unit coordinates the activities of the computer's other logical units?",
+        options: ["CPU", "Input unit", "ALU", "Secondary storage unit"],
+        correct: 0,
+        explanation: "The central processing unit coordinates processing and controls the other logical units.",
+        hint: "It is the computer's central processor."
+      },
+      {
+        topic: "UML",
+        question: "What is the Unified Modeling Language used for?",
+        options: [
+          "Representing software system designs with standard graphical notation",
+          "Compiling Java programs",
+          "Managing database transactions",
+          "Encoding binary files"
+        ],
+        correct: 0,
+        explanation: "UML provides an industry-standard graphical notation for representing software designs.",
+        hint: "It is used during object-oriented analysis and design."
+      },
+      {
+        topic: "Internet and Software",
+        question: "Which term describes a software application that simulates a computer and hides hardware details?",
+        options: ["Virtual machine", "Assembler", "Compiler", "Bytecode verifier"],
+        correct: 0,
+        explanation: "A virtual machine provides a software abstraction that hides underlying hardware and operating-system details.",
+        hint: "It creates a software-simulated computing environment."
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+    const answers = [];
+
+    const quizView = document.getElementById("quiz-view");
+    const resultsView = document.getElementById("results-view");
+    const topicTag = document.getElementById("topic-tag");
+    const questionText = document.getElementById("question-text");
+    const optionsList = document.getElementById("options-list");
+    const hintBox = document.getElementById("hint-box");
+    const feedbackBox = document.getElementById("feedback-box");
+    const hintButton = document.getElementById("hint-btn");
+    const nextButton = document.getElementById("next-btn");
+    const questionCounter = document.getElementById("question-counter");
+    const scoreTracker = document.getElementById("score-tracker");
+    const progressFill = document.getElementById("progress-fill");
+    const progressBar = progressFill.parentElement;
+    const finalScore = document.getElementById("final-score");
+    const finalPercent = document.getElementById("final-percent");
+    const reviewList = document.getElementById("review-list");
+
+    function validateQuizData() {
+      if (!Array.isArray(quizData) || quizData.length === 0) {
+        throw new Error("Quiz data is missing.");
+      }
+      quizData.forEach((item, index) => {
+        if (!item.topic || !item.question || !Array.isArray(item.options) ||
+            item.options.length < 2 || !item.explanation || !item.hint ||
+            !Number.isInteger(item.correct) ||
+            item.correct < 0 || item.correct >= item.options.length) {
+          throw new Error("Invalid quiz item at index " + index);
+        }
+      });
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const item = quizData[currentQuestion];
+
+      quizView.hidden = false;
+      resultsView.classList.remove("show");
+      topicTag.textContent = item.topic;
+      questionText.textContent = item.question;
+      questionCounter.textContent =
+        "Question " + (currentQuestion + 1) + " of " + quizData.length;
+      scoreTracker.textContent = "Score: " + score;
+      progressFill.style.width =
+        ((currentQuestion / quizData.length) * 100) + "%";
+      progressBar.setAttribute("aria-valuenow", String(currentQuestion));
+
+      hintBox.textContent = item.hint;
+      hintBox.classList.remove("show");
+      hintBox.hidden = true;
+      hintButton.textContent = "Show Hint";
+      hintButton.disabled = false;
+      feedbackBox.className = "feedback-box";
+      feedbackBox.textContent = "";
+      nextButton.disabled = true;
+      nextButton.textContent =
+        currentQuestion === quizData.length - 1 ? "Finish Quiz" : "Next Question \u2192";
+      optionsList.replaceChildren();
+
+      item.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option-btn";
+        button.dataset.index = String(index);
+        button.setAttribute("aria-label",
+          String.fromCharCode(65 + index) + ": " + option);
+
+        const letter = document.createElement("span");
+        letter.className = "option-letter";
+        letter.textContent = String.fromCharCode(65 + index);
+
+        const text = document.createElement("span");
+        text.textContent = option;
+
+        button.append(letter, text);
+        button.addEventListener("click", () => selectAnswer(index));
+        optionsList.appendChild(button);
+      });
+    }
+
+    function selectAnswer(selectedIndex) {
+      if (answered) return;
+      answered = true;
+
+      const item = quizData[currentQuestion];
+      const isCorrect = selectedIndex === item.correct;
+      if (isCorrect) score++;
+
+      answers[currentQuestion] = {
+        selectedIndex,
+        isCorrect
+      };
+
+      const optionButtons = optionsList.querySelectorAll(".option-btn");
+      optionButtons.forEach((button, index) => {
+        button.disabled = true;
+        if (index === item.correct) button.classList.add("correct");
+        if (index === selectedIndex && !isCorrect) button.classList.add("wrong");
+      });
+
+      feedbackBox.className =
+        "feedback-box show " + (isCorrect ? "correct" : "wrong");
+      feedbackBox.textContent =
+        (isCorrect ? "Correct! " : "Not quite. ") + item.explanation;
+      scoreTracker.textContent = "Score: " + score;
+      nextButton.disabled = false;
+    }
+
+    function toggleHint() {
+      if (!hintBox.hidden) {
+        hintBox.hidden = true;
+        hintBox.classList.remove("show");
+        hintButton.textContent = "Show Hint";
+      } else {
+        hintBox.hidden = false;
+        hintBox.classList.add("show");
+        hintButton.textContent = "Hide Hint";
+      }
+    }
+
+    function nextQuestion() {
+      if (!answered) return;
+      if (currentQuestion < quizData.length - 1) {
+        currentQuestion++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      quizView.hidden = true;
+      resultsView.classList.add("show");
+      progressFill.style.width = "100%";
+      progressBar.setAttribute("aria-valuenow", String(quizData.length));
+
+      const percent = Math.round((score / quizData.length) * 100);
+      finalScore.textContent = score + "/" + quizData.length;
+      finalPercent.textContent = percent + "%";
+
+      const summary = document.getElementById("result-summary-text");
+      if (percent === 100) {
+        summary.textContent = "Perfect score! You mastered Chapter 1.";
+      } else if (percent >= 70) {
+        summary.textContent = "Great work. Review the missed topics below.";
+      } else {
+        summary.textContent = "Keep studying. Review the topics below and retake the quiz.";
+      }
+
+      reviewList.replaceChildren();
+      quizData.forEach((item, index) => {
+        const result = answers[index];
+        const reviewItem = document.createElement("div");
+        reviewItem.className = "review-item " + (result && result.isCorrect ? "pass" : "fail");
+
+        const heading = document.createElement("strong");
+        heading.textContent = "Question " + (index + 1) + ": ";
+        reviewItem.append(heading, document.createTextNode(item.question));
+
+        if (!result || !result.isCorrect) {
+          const correctAnswer = document.createElement("div");
+          correctAnswer.textContent = "Correct answer: " + item.options[item.correct];
+          reviewItem.appendChild(correctAnswer);
+        }
+        reviewList.appendChild(reviewItem);
+      });
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      answered = false;
+      answers.length = 0;
+      renderQuestion();
+    }
+
+    validateQuizData();
+    renderQuestion();
+  </script>
+</body>
+</html>

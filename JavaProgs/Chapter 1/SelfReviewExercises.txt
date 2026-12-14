@@ -1,0 +1,120 @@
+Self-Review Exercises
+
+1.1 Fill in the blanks in each of the following statements:
+
+a) Computers process data under the control of sets of instructions called SOFTWARE PROGRAMS
+
+b) The key logical units of the computer are the INPUT UNIT, OUTPUT UNIT, MEMORY UNIT, PROCESSING UNIT, SECONDARY STORAGE UNIT, ARITHMETIC & LOGIC UNIT.
+
+c) The three types of languages discussed in the chapter are MACHINE LANGUAGE, ASSEMBLY LANGUAGE & HIGH-LEVEL LANGUAGE.
+
+d) The programs that translate high-level language programs into machine language are COMPILERS
+
+e) GOOGLE'S ANDROID is an operating system for mobile devices based on the Linux kernel and Java.
+
+f) RELEASE CANDIDATE software is generally feature complete, (supposedly) bug free and ready for use by the community.
+
+g) The Wii Remote, as well as many smartphones, use a(n) ACCELEROMETER which allows the device to respond to motion.
+
+
+
+1.2 Fill in the blanks in each of the following sentences about the Java environment:
+
+a) The JAVA command from the JDK executes a Java application.
+b) The JAVAC command from the JDK compiles a Java program.
+
+c) A Java source code file must end with the .JAVA file extension.
+
+d) When a Java program is compiled, the file produced by the compiler ends with the .CLASS file extension.
+
+e) The file produced by the Java compiler contains BYTECODES that are executed by the Java Virtual Machine.
+
+
+
+1.3 Fill in the blanks in each of the following statements (based on Section 1.5):
+
+a) Objects enable the design practice of ENCAPSULATION(INFORMATION HIDING) —although they may know how to communicate with one another across well-defined interfaces, they normally are not allowed to know how other objects are implemented.
+
+b) Java programmers concentrate on creating CLASS, which contain fields and the set of methods that manipulate those fields and provide services to clients.
+
+c) The process of analyzing and designing a system from an object-oriented point of view is called OBJECET-ORIENTED ANALYSIS & DESIGN (OOAD)
+
+d) A new class of objects can be created conveniently by INHERITANCE the new class (called the subclass) starts with the characteristics of an existing class (called the superclass), possibly customizing them and adding unique characteristics of its own.
+
+e) UNIFIED MODELING LANGUAGE(UML) is a graphical language that allows people who design software systems to use an industry-standard notation to represent them.
+
+f) The size, shape, color and weight of an object are considered ATTRIBUTES of the object’s class.
+
+
+
+Exercises
+1.4 Fill in the blanks in each of the following statements:
+a) The logical unit that receives information from outside the computer for use by the computer is the PRIMARY MEMORY
+
+b) The process of instructing the computer to solve a problem is called PROGRAMMING
+
+c) ASSEMBLY LANGUAGE is a type of computer language that uses English-like abbreviations for machine-language instructions.
+
+d) OUTPUT UNIT is a logical unit that sends information which has already been processed by the computer to various devices so that it may be used outside the computer.
+
+e) MEMORY UNIT and SECONDARY STORAGE UNIT are logical units of the computer that retain information.
+
+f) ARITHMETIC and LOGIC UNIT(ALU) is a logical unit of the computer that performs calculations.
+g) PROCESSING CENTRAL UNIT(CPU) is a logical unit of the computer that makes logical decisions.
+
+h) HIGH-LEVEL LANGUAGE languages are most convenient to the programmer for writing programs quickly and easily.
+
+i) The only language a computer can directly understand is that computer’s MACHINE LANGUAGE.
+
+j) PROCESSING CENTRAL UNIT(CPU) is a logical unit of the computer that coordinates the activities of all the other logical units.
+
+1.5 Fill in the blanks in each of the following statements:
+
+a) JAVA is a platform independent programming language that was built with the objective of allowing programs to be written once and then run on a large variety of electronic devices without modification.
+
+b) JAVA STANDARD EDITION(JSE), JAVA ENTERPRISE EDITION(JEE) and JAVA MICRO EDITION(JME) are the names of the three editions of Java that can be used to build different kinds of applications.
+
+c) BANDWIDTH is the information-carrying capacity of communication lines, and has rapidly increased over the years and become more affordable. Its availability is a cornerstone for building applications that are significantly connected.
+
+d) A(n) ASSEMBLER is a translator that can convert early assembly-language programs to machine language with reasonable efficiency.
+
+
+
+1.6 Fill in the blanks in each of the following statements:
+
+a) Java programs normally go through five phases— EDIT, COMPILE, LOAD, VERIFY and EXECUTE.
+
+b) A(n) INTEGRATED DEVELOPMENT ENVIROMENTS(IDEs) provides many tools that support the software development process, such as editors for writing and editing programs, debuggers for locating logic errors in programs, and many other features.
+
+c) The command java JAVA VIRTUAL MACHINE(JVM) invokes the which executes Java programs.
+d) A(n) VIRTUAL MACHING(VM) is a software application that simulates a computer, but hides the underlying operating system and hardware from the programs that interact with it.
+
+e) The LOADER takes the .class files containing the program’s bytecodes and transfers them to primary memory.
+
+f) The BYTECODE VERIFIER examines bytecodes to ensure that they’re valid.
+
+1.7 Explain what a just-in-time (JIT) compiler of Java does.
+
+A JUST-IN-TIME (JIT) COMPILER TRANSLATES JAVA BYTECODES INTO THE UNDERLYING COMPUTER'S NATIVE MACHINE LANGUAGE WHILE THE PROGRAM IS RUNNING, SIGNIFICANTLY SPEEDING UP EXECUTION.
+
+1.8 One of the world’s most common objects is a wrist watch. Discuss how each of the following terms and concepts applies to the notion of a watch: object, attributes, behaviors, class, inheritance (consider, for example, an alarm clock), modeling, messages, encapsulation, interface and information hiding.
+
+• OBJECT: A SPECIFIC, PHYSICAL WRIST WATCH IS AN OBJECT—AN INDIVIDUAL INSTANCE OF A WATCH THAT EXISTS IN THE REAL WORLD.
+
+• ATTRIBUTES: THESE ARE THE DATA OR PROPERTIES THAT DESCRIBE A WATCH’S CURRENT STATE, SUCH AS THE CURRENT HOUR, MINUTE, SECOND, WHETHER THE ALARM IS SET, AND THE ALARM TIME.
+
+• BEHAVIORS: THESE ARE THE ACTIONS OR TASKS A WATCH CAN PERFORM, SUCH AS TELLING THE TIME, ADVANCING THE SECOND HAND, SETTING THE TIME, OR SOUNDING AN ALARM.
+
+• CLASS: A CLASS IS THE GENERAL BLUEPRINT OR DESIGN SPECIFICATION USED TO MANUFACTURE WATCHES. JUST AS ENGINEERS CREATE BLUEPRINTS BEFORE BUILDING PHYSICAL WATCHES, PROGRAMMERS DEFINE A WATCH CLASS BEFORE CREATING WATCH OBJECTS.
+
+• INHERITANCE: A WRIST WATCH CAN INHERIT CHARACTERISTICS FROM A BROADER SUPERCLASS LIKE CLOCK (OR TIMEPIECE), WHICH ALREADY DEFINES BASIC TIMEKEEPING ATTRIBUTES AND BEHAVIORS. A SPECIALIZED ALARMWATCH SUBCLASS COULD THEN INHERIT FROM WATCH AND ADD NEW FEATURES LIKE AN ALARM TIME AND A BUZZER.
+
+• MODELING: CREATING A SOFTWARE REPRESENTATION OF A WATCH—IDENTIFYING ITS ESSENTIAL ATTRIBUTES AND BEHAVIORS TO SIMULATE HOW IT WORKS IN A PROGRAM—IS OBJECT-ORIENTED MODELING.
+
+• MESSAGES: PRESSING A BUTTON OR TURNING THE CROWN ON A WATCH SENDS A MESSAGE TO THE WATCH TO PERFORM A SPECIFIC BEHAVIOR (E.G., "SET THE TIME" OR "TURN ON THE BACKLIGHT").
+
+• ENCAPSULATION: THE WATCH WRAPS ITS INTERNAL ATTRIBUTES (LIKE THE CURRENT TIME) AND ITS BEHAVIORS (LIKE ADVANCING THE HANDS) TOGETHER INTO ONE COHESIVE UNIT—THE WATCH CASE ITSELF.
+
+• INTERFACE: THE WATCH FACE, HANDS (OR DIGITAL DISPLAY), BUTTONS, AND WINDING CROWN FORM THE PUBLIC INTERFACE THAT ALLOWS A USER TO INTERACT WITH THE WATCH WITHOUT TOUCHING ITS DELICATE INTERNAL PARTS.
+
+• INFORMATION HIDING: THE WATCH CASE CONCEALS THE INTERNAL GEARS, SPRINGS, BATTERY, OR MICROCHIP FROM THE USER. YOU CAN READ THE TIME OR PRESS A BUTTON THROUGH THE INTERFACE WITHOUT NEEDING TO KNOW HOW THE INTERNAL MECHANISM IS IMPLEMENTED.
