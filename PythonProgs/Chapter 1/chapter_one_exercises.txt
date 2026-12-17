@@ -1,0 +1,123 @@
+Exercises
+
+1.1 (IPython Session) Using the techniques you learned in Section 1.10.1, execute the following expressions. Which, if any, produce a runtime error?
+a) 10 / 3 => Out[1]: 3.3333333333333335
+b) 10 // 3  => Out[2]: 3
+c) 10 / 0 => (this produce a runtime error)
+d) 10 // 0 => (this produce a runtime error)
+e) 0 / 10 => Out[5]: 0.0
+f) 0 // 10 => Out[6]: 0
+
+1.2 (IPython Session) Using the techniques you learned in Section 1.10.1, execute the following expressions. Which, if any, produce a runtime error?
+a) 10 / 3 + 7 => Out[8]: 10.333333333333334
+b) 10 // 3 + 7 => Out[9]: 10
+c) 10 / (3 + 7) => Out[10]: 1.0
+d) 10 / 3 - 3 => Out[11]: 0.3333333333333335
+e) 10 / (3 - 3) => (this produce a runtime error)
+f) 10 // (3 - 3) =>(this produce a runtime error)
+
+1.3 (Creating a Jupyter Notebook) Using the techniques you learned in Section 1.10.3, create a Jupyter Notebook containing cells for the previous exercise’s expressions and execute those expressions.
+
+1.4 (Computer Organization) Fill in the blanks in each of the following statements:
+a) The logical unit that receives information from outside the computer for use by the computer is the INPUT LOGIC UNIT
+b) OUTPUT LOGIC UNIT is a logical unit that sends information which has already been processed by the computer to various devices so that it may be used outside the computer.
+c) PRIMARY MEMORY and SECONDARY STORAGE are logical units of the computer that retain information.
+d) ARITHMETIC & LOGIC UNIT(ALU) is a logical unit of the computer that performs calculations.
+e) (ALU) is a logical unit of the computer that makes logical decisions.
+f) CENTRA PROCESSING UNTI is a logical unit of the computer that coordinates the activities of all the other logical units.
+
+1.5 (Clock as an Object) Clocks are among the world’s most common objects. Discuss how each of the following terms and concepts applies to the notion of a clock: class, object, instantiation, instance variable, reuse, method, inheritance (consider, for example, an alarm clock), superclass, subclass.
+• Class: The engineering blueprint or design for a clock, defining its attributes and behaviors.
+• Object: A specific, physical or software clock built from the class blueprint.
+• Instantiation: The process of creating a specific clock object from the Clock class.
+• Instance variable: Attributes that each individual clock maintains for itself, such as hour, minute, second, or color.
+• Reuse: Using the same Clock class blueprint to create many different clock objects without rewriting the underlying timekeeping code.
+• Method: Tasks a clock can perform, such as set_time(), tick(), or display_time().
+• Inheritance, Superclass, & Subclass: Clock serves as the general superclass (base class). An AlarmClock is a subclass (derived class) that inherits basic timekeeping attributes and methods from Clock while adding its own unique features like alarm_time and sound_alarm().
+
+
+1.6 (Gender Neutrality) Write down the steps of a manual procedure for processing a paragraph of text and replacing gender-specific words with gender-neutral ones. Assuming that you’ve been given a list of gender-specific words and their gender-neutral replacements (for example, replace “wife” or “husband” with “spouse,” replace “man” or “woman” with “person,” replace “daughter” or “son” with “child,” and so on), explain the procedure you’d use to read through a paragraph of text and manually perform these replacements. How might your procedure generate a strange term like “woperchild” and how might you modify your procedure to avoid this possibility? In Chapter 3, you’ll learn that a more formal computing term for “procedure” is “algorithm,” and that an algorithm specifies the steps to be performed and the order in which to perform them.
+
+1.7 (Self-Driving Cars) Just a few years back the notion of driverless cars on our streets would have seemed impossible (in fact, our spell-checking software doesn’t recognize the word “driverless”). Many of the technologies you’ll study in this book are making self-driving cars possible. They’re already common in some areas.
+a) If you hailed a taxi and a driverless taxi stopped for you, would you get into the back seat? Would you feel comfortable telling it where you want to go and trusting that it would get you there? What kinds of safety measures would you want in place? What would you do if the car headed off in the wrong direction? YES, I WILL GET IN & REDIRECT IT, IF IT IS HEADED THE WRONG DIRECTION
+b) What if two self-driving cars approached a one-lane bridge from opposite directions? What protocol should they go through to determine which car should
+proceed? 
+c) If a police officer pulls over a speeding self-driving car in which you’re the only passenger, who—or what entity—should pay the ticket?
+d) What if you’re behind a car stopped at a red light, the light turns green and the car doesn’t move? You honk and nothing happens. You get out of your car and notice that there’s no driver. What would you do?
+e) One serious concern with self-driving vehicles is that they could potentially be hacked. Someone could set the speed high (or low), which could be dangerous.
+What if they redirect you to a destination other than what you want?
+f) Imagine other scenarios that self-driving cars will encounter.
+
+1.8 (Research: Reproducibility) A crucial concept in data-science studies is reproducibility, which helps others (and you) reproduce your results. Research reproducibility and list the concepts used to create reproducible results in data-science studies. Research and discuss the part that Jupyter Notebooks play in reproducibility.
+
+• Concepts for Reproducibility: Capturing the complete computational environment, including exact software/library versions, hardware specs, raw datasets, data provenance (origin and lineage), random-number seeds, and step-by-step code. Tools like Docker containers also package dependencies portably.
+• Role of Jupyter Notebooks: Jupyter Notebooks promote "literate programming" by combining executable code, formatted Markdown explanations, mathematical formulas, and visual outputs in a single .ipynb file that others can re-run, verify, and share via GitHub or nbviewer.
+
+
+1.9 (Research: Artificial General Intelligence) One of the most ambitious goals in the field of AI is to achieve artificial general intelligence—the point at which machine intelligence would equal human intelligence. Research this intriguing topic. When is this forecast to happen? What are some key ethical issues this raises? Human intelligence seems to be stable over long periods. Powerful computers with artificial general intelligence could
+conceivably (and quickly) evolve intelligence far beyond that of humans. Research and discuss the issues this raises.
+
+• Definition & Forecast: Artificial General Intelligence (AGI) is AI capable of performing any intellectual task as well as a human. Forecasts vary widely among researchers-ranging from a few decades to later this century or beyond.
+• Ethical Issues: Rapid self-improvement ("intelligence explosion") could make AGI difficult for humans to control or align with human values. Other key concerns include massive job displacement, concentration of power, autonomous weapons, and algorithmic bias.
+
+1.10 (Research: Intelligent Assistants) Many companies now offer computerized intelligent assistants, such as IBM Watson, Amazon Alexa, Apple Siri, Google Assistant and Microsoft Cortana. Research these and others and list uses that can improve people’s lives. Research privacy and ethics issues for intelligent assistants. Locate amusing intelligent assistant anecdotes.
+
+• Accomplishments: Deep-learning computer vision models analyze X-rays, MRIs, and retinal scans to detect cancers, diabetic retinopathy, and heart disease—often matching or exceeding specialist accuracy.
+• Ethical Issues & Trust: Key issues include algorithmic bias (if training data lacks demographic diversity), patient data privacy (HIPAA/GDPR), and accountability when an AI misdiagnoses a patient. Most experts advocate using AI as a diagnostic aid alongside a human physician for a second opinion rather than replacing doctors entirely.
+
+• Examples & Benefits: Systems like IBM Watson, Amazon Alexa, Apple Siri, Google Assistant, and Microsoft Cortana help users manage schedules, control smart-home IoT devices, translate languages in real time, and assist people with visual or mobility disabilities.
+• Privacy & Ethics: Because these devices constantly listen for wake words and store voice recordings in the cloud, they raise concerns over unauthorized surveillance, data breaches, and law enforcement subpoenas for recorded audio.
+
+
+1.11 (Research: AI in Health Care) Research the rapidly growing field of AI big-data applications in health care. For example, suppose a diagnostic medical application had access to every x-ray that’s ever been taken and the associated diagnoses—that’s surely big data. As you’ll see in the "Deep Learning" chapter, computer-vision applications can work with this "labeled" data to learn to diagnose medical problems. Research deep learning in diagnostic medicine and describe some of its most significant accomplishments. What are some ethical issues of having machines instead of human doctors performing medical diagnoses? Would you trust a machine-generated diagnosis? Would you ask for a second opinion?
+
+• Accomplishments: Deep-learning computer vision models analyze X-rays, MRIs, and retinal scans to detect cancers, diabetic retinopathy, and heart disease—often matching or exceeding specialist accuracy.
+• Ethical Issues & Trust: Key issues include algorithmic bias (if training data lacks demographic diversity), patient data privacy (HIPAA/GDPR), and accountability when an AI misdiagnoses a patient. Most experts advocate using AI as a diagnostic aid alongside a human physician for a second opinion rather than replacing doctors entirely.
+
+
+1.12 (Research: Big Data, AI and the Cloud—How Companies Use These Technologies)
+For a major organization of your choice, research how they may be using each of the following technologies that you’ll use in this book: Python, AI, big data, the cloud, mobile, natural language processing, speech recognition, speech synthesis, database, machine learning, deep learning, reinforcement learning, Hadoop, Spark, Internet of Things (IoT) and web services.
+
+• Python & Machine Learning: Used to build demand-forecasting models, dynamic pricing algorithms, and fraud detection.
+• Cloud & Big Data (Hadoop/Spark): Processes massive streams of ride/order events across distributed clusters.
+• IoT & Mobile: Smartphones act as continuous GPS sensors streaming location updates.
+• NLP, Speech Recognition/Synthesis: Powers in-app voice commands, automated customer-support chatbots, and review sentiment analysis.
+• Deep Learning & Reinforcement Learning: Drives autonomous vehicle perception (computer vision) and route optimization.
+
+
+1.13 (Research: Raspberry Pi and the Internet of Things) It’s now possible to have a computer at the heart of just about any type of device and to connect those devices to the Internet. This has led to the Internet of Things (IoT), which already interconnects tens of billions of devices. The Raspberry Pi is an economical computer which is often at the heart of IoT devices. Research the Raspberry Pi and some of the many IoT applications in which it’s used.
+
+• Raspberry Pi: A low-cost, credit-card-sized single-board computer (typically running Linux and Python) with GPIO pins for connecting physical sensors and actuators.
+• IoT Applications: Home automation (smart thermostats, security cameras), weather monitoring stations, automated plant watering systems, robotics, and industrial sensor gateways.
+
+1.14 (Research: The Ethics of Deep Fakes) Artificial-intelligence technologies are making it possible to create deep fakes—realistic fake videos of people that capture their appearance, voice, body motions and facial expressions. You can have them say and do whateveR you specify. Research the ethics of deep fakes. What would happen if you turned on your TV and saw a deep-fake video of a prominent government official or newscaster reporting that a nuclear attack was about to happen? Research Orson Welles and his “War of the Worlds” radio broadcast of 1938, which created mass panic.
+
+• Ethical Risks: Deep fakes use deep learning to fabricate realistic video and audio of people saying or doing things they never did. They can be weaponized for political disinformation, financial fraud, identity theft, and non-consensual harassment, eroding public trust in video evidence.
+• Orson Welles' "War of the Worlds" (1938): Welles' realistic radio drama simulating a Martian invasion caused widespread fear because listeners mistook fiction for breaking news—illustrating how convincing synthetic media (like a fake emergency broadcast) could trigger real-world panic today.
+
+1.15 (Public-Key Cryptography) Cryptography is a crucial technology for privacy and security. Research Python’s cryptography capabilities. Research online for a simple explanation of how public-key cryptography is used to implement the BitCoin cryptocurrency.
+
+• Python Capabilities: Python provides cryptographic tools in the Standard Library (such as hashlib and secrets) and third-party libraries like cryptography.
+• How Bitcoin Uses It: Each user has a mathematically linked public key (used to generate their public wallet address for receiving funds) and a private key (kept secret). To send Bitcoin, the sender signs the transaction with their private key; anyone on the network can verify the signature using the sender's public key without ever learning the private key.
+
+1.16 (Blockchain: A World of Opportunity) Cryptocurrencies like Bitcoin and Ethereum are based on a technology called blockchain that has seen explosive growth over the last few years. Research blockchain’s origin, applications and how it came to be used as the basis for cryptocurrencies. Research other major applications of blockchain. Over the next many years there will be extraordinary opportunities for software developers who thoroughly understand blockchain applications development.
+
+• Origin & Cryptocurrency Use: Introduced in 2008 by Satoshi Nakamoto as the underlying distributed ledger for Bitcoin. A blockchain groups transactions into cryptographically linked "blocks" validated by a decentralized network, preventing double-spending without needing a central bank.
+• Other Applications: Supply-chain provenance tracking, tamper-proof medical records, smart contracts (e.g., Ethereum), digital identity verification, and cross-border settlements.
+
+1.17 (OWASP Python Security Project) Building secure computer applications is a tremendous challenge. Many of the world’s largest companies, government agencies, and military organizations have had their systems compromised. The OWASP project is concerned with "hardening" computer systems and applications to resist attacks. Research OWASP and discuss their accomplishments and current challenges.
+
+• Purpose & Accomplishments: The Open Web Application Security Project (OWASP) Python Security Project provides tools, guidelines, and hardened libraries to help developers identify and fix security vulnerabilities in Python applications (such as injection flaws, insecure deserialization, and broken authentication).
+• Current Challenges: Keeping pace with rapidly evolving attack vectors in cloud microservices, third-party open-source package dependencies, and AI/machine-learning model poisoning.
+
+1.18 (IBM Watson) We discuss IBM’s Watson in Chapter 14. You’ll use its cognitive computing capabilities to quickly build some intriguing applications. IBM is partnering with tens of thousands of companies—including our publisher, Pearson Education across a wide range of industries. Research some of Watson’s key accomplishments and the kinds of challenges IBM and its partners are addressing.
+
+• Key Accomplishments: Defeated human Jeopardy! champions in 2011 using NLP and machine learning across 200 million pages of content.
+• Industry Challenges Addressed: Customer-service virtual assistants (Watson Assistant), medical literature analysis in oncology/genomics, financial compliance/risk analysis, and interactive educational tutoring (such as Pearson's digital learning tools).
+
+1.19 (Research: Mobile App Development with Python) Research the tools that are available for Python-based iOS and Android app development, such as BeeWare, Kivy, PyMob, Pythonista and others. Which of these are cross-platform? Mobile applications development is one of the fastest growing areas of software development, and it’s a great source of class projects, directed study projects, capstone exercise projects and even thesis projects. With cross-platform app-development tools, you’ll be able to write your own apps and deploy them on many app stores quickly.
+
+• Tools: BeeWare, Kivy, PyMob, and Pythonista.
+• Cross-Platform Support:
+	• BeeWare, Kivy, and PyMob are cross-platform, allowing you to write Python code once and deploy it across Android, iOS, Windows, macOS, and Linux.
+	• Pythonista is specifically designed for iOS (iPhone and iPad) rather than Android.
