@@ -6,27 +6,38 @@ public class Arithmetic217 {
 
 		System.out.print("Enter first number: ");
 		int numberOne = inputNumber.nextInt();
-    System.out.print("Enter second number: ");
+        System.out.print("Enter second number: ");
 		int numberTwo = inputNumber.nextInt();
-    System.out.print("Enter third number: ");
+        System.out.print("Enter third number: ");
 		int numberThree = inputNumber.nextInt();
 
-		int numberSquare = number * number;
-		int constantNumber = 100;
+        int sum = numberOne + numberTwo + numberThree;
+		int average = (int)sum / 3;
+		int product = numberOne * numberTwo * numberThree;
 
-		if (number >= constantNumber) {
-			System.out.println(number + " is greater than or equal to " + constantNumber);
-		}
-		else {
-				System.out.println(number + " is less than or not equal to " + constantNumber);
-		}
+		int largestNumber = numberOne;
 
-		if (numberSquare >= constantNumber) {
-			System.out.println(numberSquare + " is greater than or equal to " + constantNumber);
-		}
-		else {
-				System.out.println(numberSquare + " is less than or not equal to " + constantNumber);
-		}
+        if (numberTwo > largestNumber) {
+            largestNumber = numberTwo;
+        }
+        else if (numberThree > largestNumber) {
+            largestNumber = numberThree;
+        }
+
+        int smallestNumber = numberOne;
+
+        if (numberTwo < smallestNumber) {
+            smallestNumber = numberTwo;
+        }
+        else if (numberThree < smallestNumber) {
+            smallestNumber = numberThree;
+        }
+
+        System.out.println("Sum of Numbers: " + sum);
+        System.out.println("Average of Numbers: " + average);
+        System.out.println("Product of Numbers: " + product);
+        System.out.println("Largest Number: " + largestNumber);
+        System.out.println("Smallest Number: " + smallestNumber);
 
 	}
 }
